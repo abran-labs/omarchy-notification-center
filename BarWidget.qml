@@ -23,6 +23,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "components"
 import "BodyText.js" as BodyText
@@ -388,12 +389,12 @@ BarWidget {
     root.cursorActive = false
   }
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.4)
   readonly property color faint: Qt.darker(foreground, 1.5)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
-  readonly property color hoverFill: Style.hoverFillFor(foreground, Color.accent)
-  readonly property color selectedFill: Style.selectedFillFor(foreground, Color.accent)
+  readonly property color hoverFill: Style.hoverFillFor(foreground, Commons.Color.accent)
+  readonly property color selectedFill: Style.selectedFillFor(foreground, Commons.Color.accent)
 
   readonly property string barIcon: {
     if (dnd) return "󰂛"
@@ -787,13 +788,13 @@ BarWidget {
       width: Math.max(height, badgeLabel.implicitWidth + Style.space(4))
       height: Style.space(11)
       radius: height / 2
-      color: Color.accent
+      color: Commons.Color.accent
 
       Text {
         id: badgeLabel
         anchors.centerIn: parent
         text: root.badgeText
-        color: Color.background
+        color: Commons.Color.background
         font.family: root.fontFamily
         font.pixelSize: Math.max(8, Style.font.caption - 2)
         font.bold: true
@@ -1049,7 +1050,7 @@ BarWidget {
           iconComponent: Component {
             Text {
               text: root.barIcon
-              color: root.unreadCount > 0 && !root.dnd ? Color.accent : root.foreground
+              color: root.unreadCount > 0 && !root.dnd ? Commons.Color.accent : root.foreground
               font.family: root.fontFamily
               font.pixelSize: Style.font.display
             }
@@ -1331,8 +1332,8 @@ BarWidget {
       width: menuItems.implicitWidth + Style.space(16)
       height: menuItems.implicitHeight + Style.space(10)
       radius: Style.cornerRadius
-      color: Color.popups.background
-      borderSpec: Border.controlSpec("normal", root.foreground, Color.accent)
+      color: Commons.Color.popups.background
+      borderSpec: Border.controlSpec("normal", root.foreground, Commons.Color.accent)
 
       // Two groups, split by the rule: the top acts on this one
       // notification, the bottom changes what happens from now on.
@@ -1662,7 +1663,7 @@ BarWidget {
               text: avatar.fallbackGlyph !== ""
                 ? avatar.fallbackGlyph
                 : rowRoot.row.app.charAt(0).toUpperCase()
-              color: rowRoot.row.urgency === 2 ? Color.urgent : rowRoot.sourceColor
+              color: rowRoot.row.urgency === 2 ? Commons.Color.urgent : rowRoot.sourceColor
               font.family: root.fontFamily
               font.pixelSize: Style.font.caption
               font.bold: true
